@@ -6,10 +6,6 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
   // ------------------------------------------------------------------ dados
-  const ACCENTS = {
-    blue: '#007aff', purple: '#af52de', pink: '#ff2d55', red: '#ff3b30',
-    orange: '#ff9500', yellow: '#ffcc00', green: '#34c759', graphite: '#8e8e93',
-  };
   const CONTAINERS = [
     { v: 'mp4', l: 'MP4', s: 'Universal' },
     { v: 'mkv', l: 'MKV', s: 'Sem limites' },
@@ -136,13 +132,8 @@
     const root = document.documentElement;
     if (S.cfg.theme === 'auto') root.removeAttribute('data-theme');
     else root.dataset.theme = S.cfg.theme;
-    const hex = ACCENTS[S.cfg.accent] || ACCENTS.blue;
-    const n = parseInt(hex.slice(1), 16);
-    root.style.setProperty('--accent', hex);
-    root.style.setProperty('--accent-rgb', `${n >> 16}, ${(n >> 8) & 255}, ${n & 255}`);
-    root.style.setProperty('--accent-ink', S.cfg.accent === 'yellow' ? '#1d1d1f' : '#fff');
+    // As cores vêm da paleta Dusty Blue Suede (tokens em styles.css), nos temas claro e escuro.
     setSeg($('#themeSeg'), 'theme', S.cfg.theme);
-    $$('.accent-dot').forEach((d) => d.classList.toggle('on', d.dataset.accent === S.cfg.accent));
   }
 
   async function saveSettings(patch) {
@@ -673,7 +664,9 @@
     $$('[data-goto]').forEach((b) => b.addEventListener('click', () => show(b.dataset.goto)));
     $$('[data-open]').forEach((b) => b.addEventListener('click', () => api.open_folder(b.dataset.open)));
     $('#storageCard').addEventListener('click', () => api.open_folder('base'));
-    $$('[data-url]').forEach((b) => b.addEventListener('click', () => {
+    $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+    $$('[data-url]').forEach((b) => b.addEventListener('click', (e) => {
+      e.preventDefault();
       if (api.open_url) api.open_url(b.dataset.url); else window.open(b.dataset.url, '_blank');
     }));
 
@@ -756,8 +749,6 @@
 
     // ajustes
     $$('#themeSeg button').forEach((b) => b.addEventListener('click', () => saveSettings({ theme: b.dataset.theme })));
-    $('#accents').innerHTML = Object.entries(ACCENTS).map(([k, v]) => `<button class="accent-dot" data-accent="${k}" title="${k}" style="background:${v};color:${v}"></button>`).join('');
-    $$('.accent-dot').forEach((d) => d.addEventListener('click', () => saveSettings({ accent: d.dataset.accent })));
     $$('.stepper button').forEach((b) => b.addEventListener('click', () => {
       const v = Math.min(5, Math.max(1, S.cfg.max_concurrent + +b.dataset.step));
       saveSettings({ max_concurrent: v });

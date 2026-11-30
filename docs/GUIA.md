@@ -83,3 +83,13 @@ Quando um link falha por esses motivos, o app mostra um botão que leva direto �
 | "Protegido por DRM" | Não suportado (Netflix, Disney+, Spotify…) |
 
 Configurações: `%APPDATA%\MaxDownloader\config.json` · FFmpeg: `%LOCALAPPDATA%\MaxDownloader\ffmpeg`.
+
+## 6. Aparência
+
+Em **Ajustes › Aparência › Tema**, escolha **Automático** (segue o Windows), **Claro** ou **Escuro**.
+As cores seguem a paleta Dusty Blue Suede em ambos os temas.
+
+## Autoria
+
+Desenvolvido por [Tesseract Studio / Emerson de Souza Gonçalves](https://portifolio-henna-omega.vercel.app/).
+

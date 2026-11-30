@@ -33,7 +33,6 @@ def _default_download_dir() -> str:
 DEFAULTS: dict = {
     "download_dir": _default_download_dir(),
     "theme": "auto",            # auto | light | dark
-    "accent": "blue",
     "max_concurrent": 2,
     "filename_template": "title",   # title | title_uploader | uploader_title | date_title
     "clipboard_watch": True,

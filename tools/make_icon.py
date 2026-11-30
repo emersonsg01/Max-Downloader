@@ -1,4 +1,4 @@
-"""Gera assets/icon.ico e assets/icon.png — o ícone do app (squircle em gradiente + seta)."""
+"""Gera assets/icon.ico e assets/icon.png — o ícone do app na paleta Dusty Blue Suede."""
 
 from pathlib import Path
 
@@ -14,8 +14,8 @@ def lerp(a, b, t):
 
 
 def build() -> Image.Image:
-    # gradiente diagonal: ciano -> azul -> violeta
-    stops = [(0.0, (90, 200, 250)), (0.45, (0, 122, 255)), (1.0, (94, 43, 255))]
+    # gradiente diagonal da paleta: #7A96B8 -> #425C7A -> #1C2733
+    stops = [(0.0, (122, 150, 184)), (0.52, (66, 92, 122)), (1.0, (28, 39, 51))]
     grad = Image.new("RGB", (S, S))
     px = grad.load()
     for y in range(S):
@@ -28,7 +28,7 @@ def build() -> Image.Image:
 
     # brilho no topo
     gloss = Image.new("L", (S, S), 0)
-    ImageDraw.Draw(gloss).ellipse((-S * 0.3, -S * 0.75, S * 1.0, S * 0.45), fill=110)
+    ImageDraw.Draw(gloss).ellipse((-S * 0.3, -S * 0.75, S * 1.0, S * 0.45), fill=70)
     gloss = gloss.filter(ImageFilter.GaussianBlur(S * 0.08))
     grad = Image.composite(Image.new("RGB", (S, S), (255, 255, 255)), grad, gloss)
 
@@ -44,7 +44,7 @@ def build() -> Image.Image:
     d = ImageDraw.Draw(icon)
     w = int(S * 0.075)
     cx = S // 2
-    white = (255, 255, 255, 255)
+    white = (238, 242, 246, 255)  # #EEF2F6
     d.line((cx, S * 0.25, cx, S * 0.62), fill=white, width=w)
     d.line((cx - S * 0.17, S * 0.46, cx, S * 0.63), fill=white, width=w, joint="curve")
     d.line((cx + S * 0.17, S * 0.46, cx, S * 0.63), fill=white, width=w, joint="curve")

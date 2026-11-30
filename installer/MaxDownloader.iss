@@ -1,10 +1,10 @@
-; Instalador do Max Downloader — compile com Inno Setup 6 (ou rode: python build.py)
+﻿; Instalador do Max Downloader — compile com Inno Setup 6 (ou rode: python build.py)
 
 #define AppName "Max Downloader"
 #ifndef AppVersion
   #define AppVersion "1.0.0"
 #endif
-#define AppPublisher "Emerson Gonçalves"
+#define AppPublisher "Tesseract Studio / Emerson de Souza Gonçalves"
 #define AppURL "https://github.com/emersonsg01/Max-Downloader"
 #define AppExe "Max Downloader.exe"
 
@@ -14,7 +14,7 @@ AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
 AppPublisher={#AppPublisher}
-AppPublisherURL=https://www.linkedin.com/in/emerson-gon%C3%A7alves-a9ba6582/
+AppPublisherURL=https://portifolio-henna-omega.vercel.app/
 AppSupportURL={#AppURL}/issues
 AppUpdatesURL={#AppURL}/releases
 DefaultDirName={autopf}\{#AppName}

@@ -43,7 +43,7 @@ def main() -> None:
         min_size=(960, 640),
         frameless=True,
         easy_drag=False,
-        background_color="#1c1c1e" if dark else "#f5f5f7",
+        background_color="#151D27" if dark else "#EEF2F6",
         text_select=False,
     )
     api._window = window

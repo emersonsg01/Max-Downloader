@@ -6,7 +6,7 @@
 
 <p align="center">
   Baixe vídeos ou só o áudio de YouTube, Instagram, TikTok, X, Vimeo, SoundCloud e mais de 1.800 sites —<br>
-  com uma interface moderna e minimalista inspirada no macOS.
+  com uma interface moderna e minimalista inspirada no macOS, na paleta Dusty Blue Suede.
 </p>
 
 <p align="center">
@@ -41,7 +41,7 @@
 - Fila de downloads com progresso, velocidade, tempo restante, cancelar e tentar de novo
 - "Dynamic Island" com o progresso e aviso de conclusão
 - Brilho nas bordas enquanto analisa e fundo ambiente gerado pela capa do vídeo
-- Tema claro, escuro ou automático e 8 cores de destaque
+- Paleta **Dusty Blue Suede** (azul empoeirado, monocromática) com tema claro, escuro ou automático
 - Detecta links copiados e lembra suas últimas escolhas
 
 Os arquivos ficam na pasta escolhida em **Ajustes**, separados em `Vídeos/` e `Áudios/`.
@@ -69,11 +69,26 @@ Para gerar o executável e o instalador, veja [docs/DESENVOLVIMENTO.md](docs/DES
 Baixe apenas conteúdo que você tem direito de usar e respeite os termos de cada site.
 Conteúdo protegido por DRM (Netflix, Disney+, Spotify etc.) não é suportado.
 
-## Créditos
+## Visual
 
-Criado por **Emerson Gonçalves**
+A interface usa a paleta **Dusty Blue Suede**, monocromática em azul empoeirado:
 
-[![GitHub](https://img.shields.io/badge/GitHub-emersonsg01-181717?logo=github)](https://github.com/emersonsg01)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Emerson%20Gon%C3%A7alves-0A66C2?logo=linkedin)](https://www.linkedin.com/in/emerson-gon%C3%A7alves-a9ba6582/)
+| Tom | Hex | Uso |
+|---|---|---|
+| Névoa clara | `#EEF2F6` | fundo (tema claro), texto (tema escuro) |
+| Névoa | `#C9D6E5` | bordas, chips, superfícies secundárias |
+| Azul médio | `#7A96B8` | ícones, gráficos, brilho de análise |
+| Ardósia | `#425C7A` | ação principal, links, seleção |
+| Azul noite | `#1C2733` | texto (tema claro), superfícies (tema escuro) |
+
+Todos os pares de texto e fundo atendem ao WCAG 2.1 AA nos dois temas. Os tokens ficam no topo de [`ui/styles.css`](ui/styles.css).
+
+## Autoria
+
+Desenvolvido por [Tesseract Studio / Emerson de Souza Gonçalves](https://portifolio-henna-omega.vercel.app/).
+
+[![Portfólio](https://img.shields.io/badge/Portf%C3%B3lio-Tesseract%20Studio-425C7A)](https://portifolio-henna-omega.vercel.app/)
+[![GitHub](https://img.shields.io/badge/GitHub-emersonsg01-1C2733?logo=github)](https://github.com/emersonsg01)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Emerson%20de%20Souza%20Gon%C3%A7alves-425C7A?logo=linkedin)](https://www.linkedin.com/in/emerson-gon%C3%A7alves-a9ba6582/)
 
 Construído com [yt-dlp](https://github.com/yt-dlp/yt-dlp), [pywebview](https://pywebview.flowrl.com) e [FFmpeg](https://ffmpeg.org).
