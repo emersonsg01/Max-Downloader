@@ -70,7 +70,7 @@ class Api:
             return
         data = json.dumps({"event": event, "data": payload}, ensure_ascii=False, default=str)
         try:
-            self._window.evaluate_js(f"window.MaxDL && window.MaxDL.onEvent({data})")
+            self._window.evaluate_js(f"window.TesseractDL && window.TesseractDL.onEvent({data})")
         except Exception:  # noqa: BLE001
             pass
 

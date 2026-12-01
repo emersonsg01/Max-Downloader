@@ -12,7 +12,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from maxdownloader import __version__
+from tesseractdl import __version__
 
 ROOT = Path(__file__).resolve().parent
 SEP = ";" if os.name == "nt" else ":"
@@ -39,7 +39,7 @@ def main() -> None:
 
     run([
         sys.executable, "-m", "PyInstaller", "main.py",
-        "--name", "Max Downloader",
+        "--name", "Tesseract Downloader",
         "--windowed", "--onedir", "--noconfirm", "--clean",
         "--icon", "assets/icon.ico",
         "--add-data", f"ui{SEP}ui",
@@ -52,7 +52,7 @@ def main() -> None:
                           "cefpython3", "matplotlib", "numpy", "IPython")
           for arg in ("--exclude-module", mod)],
     ])
-    print(f"\nExecutável: {ROOT / 'dist' / 'Max Downloader' / 'Max Downloader.exe'}")
+    print(f"\nExecutável: {ROOT / 'dist' / 'Tesseract Downloader' / 'Tesseract Downloader.exe'}")
 
     if "--no-installer" in sys.argv:
         return
@@ -60,8 +60,8 @@ def main() -> None:
     if not iscc:
         print("\nInno Setup não encontrado — instale com: winget install JRSoftware.InnoSetup")
         sys.exit(1)
-    run([iscc, f"/DAppVersion={__version__}", "installer/MaxDownloader.iss"])
-    print(f"\nInstalador: {ROOT / 'dist' / 'installer' / f'MaxDownloader-Setup-{__version__}.exe'}")
+    run([iscc, f"/DAppVersion={__version__}", "installer/TesseractDownloader.iss"])
+    print(f"\nInstalador: {ROOT / 'dist' / 'installer' / f'TesseractDownloader-Setup-{__version__}.exe'}")
 
 
 if __name__ == "__main__":

@@ -10,7 +10,7 @@ import zipfile
 from pathlib import Path
 from typing import Callable
 
-from .config import local_data_dir
+from .config import legacy_local_dir, local_data_dir
 
 # Build oficial recomendado pelo projeto yt-dlp (inclui correções específicas).
 FFMPEG_URL = (
@@ -33,6 +33,7 @@ def find_ffmpeg(custom: str = "") -> str | None:
         p = Path(custom)
         candidates.append(p if p.is_dir() else p.parent)
     candidates.append(bundled_dir())
+    candidates.append(legacy_local_dir() / "ffmpeg")  # instalado pelo antigo Max Downloader
     if getattr(sys, "frozen", False):
         candidates.append(Path(sys.executable).parent / "ffmpeg")
     for c in candidates:
@@ -58,12 +59,12 @@ def ffmpeg_version(folder: str | None) -> str | None:
 
 
 def install_ffmpeg(progress: Callable[[float, str], None]) -> str:
-    """Baixa o FFmpeg para %LOCALAPPDATA%\\MaxDownloader\\ffmpeg e retorna a pasta."""
+    """Baixa o FFmpeg para %LOCALAPPDATA%\\TesseractDownloader\\ffmpeg e retorna a pasta."""
     dest = bundled_dir()
     dest.mkdir(parents=True, exist_ok=True)
     zpath = local_data_dir() / "ffmpeg-download.zip"
 
-    req = urllib.request.Request(FFMPEG_URL, headers={"User-Agent": "MaxDownloader"})
+    req = urllib.request.Request(FFMPEG_URL, headers={"User-Agent": "TesseractDownloader"})
     with urllib.request.urlopen(req, timeout=60) as r, open(zpath, "wb") as fh:
         total = int(r.headers.get("Content-Length") or 0)
         done = 0

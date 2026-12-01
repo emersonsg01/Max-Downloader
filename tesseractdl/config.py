@@ -1,9 +1,10 @@
-"""Configuração persistente do aplicativo (JSON em %APPDATA%\\MaxDownloader)."""
+"""Configuração persistente do aplicativo (JSON em %APPDATA%\\TesseractDownloader)."""
 
 from __future__ import annotations
 
 import json
 import os
+import shutil
 import threading
 from copy import deepcopy
 from pathlib import Path
@@ -12,22 +13,39 @@ VIDEO_SUBDIR = "Vídeos"
 AUDIO_SUBDIR = "Áudios"
 
 
+APP_DIR = "TesseractDownloader"
+LEGACY_DIR = "MaxDownloader"  # nome usado até a versão 1.1.0 (Max Downloader)
+
+
 def app_data_dir() -> Path:
-    base = os.environ.get("APPDATA") or str(Path.home())
-    d = Path(base) / "MaxDownloader"
-    d.mkdir(parents=True, exist_ok=True)
+    base = Path(os.environ.get("APPDATA") or str(Path.home()))
+    d = base / APP_DIR
+    if not d.exists():
+        d.mkdir(parents=True, exist_ok=True)
+        # traz as configurações da versão "Max Downloader", se houver
+        old = base / LEGACY_DIR / "config.json"
+        if old.is_file():
+            try:
+                shutil.copy2(old, d / "config.json")
+            except OSError:
+                pass
     return d
 
 
 def local_data_dir() -> Path:
     base = os.environ.get("LOCALAPPDATA") or str(Path.home())
-    d = Path(base) / "MaxDownloader"
+    d = Path(base) / APP_DIR
     d.mkdir(parents=True, exist_ok=True)
     return d
 
 
+def legacy_local_dir() -> Path:
+    base = os.environ.get("LOCALAPPDATA") or str(Path.home())
+    return Path(base) / LEGACY_DIR
+
+
 def _default_download_dir() -> str:
-    return str(Path.home() / "Downloads" / "Max Downloader")
+    return str(Path.home() / "Downloads" / "Tesseract Downloader")
 
 
 DEFAULTS: dict = {

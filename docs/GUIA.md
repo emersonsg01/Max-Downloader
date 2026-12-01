@@ -2,8 +2,8 @@
 
 ## 1. Primeiro uso
 
-1. Abra o **Max Downloader**.
-2. Vá em **Ajustes › Componentes** e clique em **Instalar** ao lado de FFmpeg. Ele é baixado uma única vez para `%LOCALAPPDATA%\MaxDownloader\ffmpeg`.
+1. Abra o **Tesseract Downloader**.
+2. Vá em **Ajustes › Componentes** e clique em **Instalar** ao lado de FFmpeg. Ele é baixado uma única vez para `%LOCALAPPDATA%\TesseractDownloader\ffmpeg`.
    Sem o FFmpeg o app só baixa arquivos que já vêm prontos (sem 4K, HDR, conversão de áudio, capa ou corte).
 3. Em **Ajustes › Armazenamento**, escolha a pasta de destino. Dentro dela o app cria `Vídeos/` e `Áudios/`.
 
@@ -82,7 +82,7 @@ Quando um link falha por esses motivos, o app mostra um botão que leva direto �
 | Poucas resoluções no YouTube | Instale o Node.js ou o Deno |
 | "Protegido por DRM" | Não suportado (Netflix, Disney+, Spotify…) |
 
-Configurações: `%APPDATA%\MaxDownloader\config.json` · FFmpeg: `%LOCALAPPDATA%\MaxDownloader\ffmpeg`.
+Configurações: `%APPDATA%\TesseractDownloader\config.json` · FFmpeg: `%LOCALAPPDATA%\TesseractDownloader\ffmpeg`.
 
 ## 6. Aparência
 

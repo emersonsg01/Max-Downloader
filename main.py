@@ -1,4 +1,4 @@
-"""Max Downloader — ponto de entrada."""
+"""Tesseract Downloader — ponto de entrada."""
 
 from __future__ import annotations
 
@@ -7,8 +7,8 @@ from pathlib import Path
 
 import webview
 
-from maxdownloader import APP_NAME
-from maxdownloader.api import Api
+from tesseractdl import APP_NAME
+from tesseractdl.api import Api
 
 
 def resource(rel: str) -> str:

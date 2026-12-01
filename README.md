@@ -1,16 +1,18 @@
 <p align="center">
-  <img src="assets/icon.png" width="112" alt="Max Downloader">
+  <img src="assets/icon.png" width="112" alt="Ícone do Tesseract Downloader: um tesseract com a seta de download">
 </p>
 
-<h1 align="center">Max Downloader</h1>
+<h1 align="center">Tesseract Downloader</h1>
 
 <p align="center">
   Baixe vídeos ou só o áudio de YouTube, Instagram, TikTok, X, Vimeo, SoundCloud e mais de 1.800 sites —<br>
   com uma interface moderna e minimalista inspirada no macOS, na paleta Dusty Blue Suede.
 </p>
 
+<p align="center"><sub>Antes chamado <i>Max Downloader</i>.</sub></p>
+
 <p align="center">
-  <a href="https://github.com/emersonsg01/Max-Downloader/releases">Download</a> ·
+  <a href="https://github.com/emersonsg01/Max-Downloader/releases/latest">Download</a> ·
   <a href="docs/GUIA.md">Guia de uso</a> ·
   <a href="docs/DESENVOLVIMENTO.md">Desenvolvimento</a>
 </p>
@@ -48,8 +50,9 @@ Os arquivos ficam na pasta escolhida em **Ajustes**, separados em `Vídeos/` e `
 
 ## Instalação
 
-1. Baixe `MaxDownloader-Setup-x.y.z.exe` em [Releases](https://github.com/emersonsg01/Max-Downloader/releases).
+1. Baixe `TesseractDownloader-Setup-x.y.z.exe` em [Releases](https://github.com/emersonsg01/Max-Downloader/releases).
 2. Execute e siga o assistente (não precisa de administrador).
+   Se você tem o antigo **Max Downloader**, o instalador o substitui e as suas configurações são mantidas.
 3. Abra o app e, em **Ajustes › Componentes**, clique em **Instalar** para baixar o FFmpeg.
 
 Requisitos: Windows 10 ou 11 (64 bits) com o Microsoft Edge WebView2 (já vem no Windows 11).
@@ -82,6 +85,8 @@ A interface usa a paleta **Dusty Blue Suede**, monocromática em azul empoeirado
 | Azul noite | `#1C2733` | texto (tema claro), superfícies (tema escuro) |
 
 Todos os pares de texto e fundo atendem ao WCAG 2.1 AA nos dois temas. Os tokens ficam no topo de [`ui/styles.css`](ui/styles.css).
+
+O ícone é um **tesseract** (a projeção de um hipercubo: um cubo dentro do outro, ligados pelos cantos) com a seta de download no centro, no gradiente da paleta.
 
 ## Autoria
 

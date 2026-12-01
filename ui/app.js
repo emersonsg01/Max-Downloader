@@ -1,4 +1,4 @@
-/* Max Downloader — lógica da interface */
+/* Tesseract Downloader — lógica da interface */
 (() => {
   'use strict';
 
@@ -603,7 +603,7 @@
       $('#ffSub').textContent = 'Falha ao instalar: ' + data.error;
     }
   }
-  window.MaxDL = { onEvent };
+  window.TesseractDL = { onEvent };
 
   // ------------------------------------------------------------------ ajustes
   function renderFfmpeg() {
@@ -807,7 +807,7 @@
     return new Promise((res) => {
       if (window.pywebview?.api?.get_state) return res(window.pywebview.api);
       window.addEventListener('pywebviewready', () => res(window.pywebview.api), { once: true });
-      setTimeout(() => { if (!window.pywebview?.api?.get_state) res(window.MaxDLMock ? window.MaxDLMock() : null); }, 1500);
+      setTimeout(() => { if (!window.pywebview?.api?.get_state) res(window.TesseractDLMock ? window.TesseractDLMock() : null); }, 1500);
     });
   }
 

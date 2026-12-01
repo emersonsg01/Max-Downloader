@@ -1,14 +1,14 @@
 /* API simulada — usada só ao abrir a interface num navegador comum (pré-visualização de design). */
-window.MaxDLMock = function () {
+window.TesseractDLMock = function () {
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const cfg = {
-    download_dir: 'C:\\Users\\voce\\Downloads\\Max Downloader', theme: 'auto', accent: 'blue', max_concurrent: 2,
+    download_dir: 'C:\\Users\\voce\\Downloads\\Tesseract Downloader', theme: 'auto', accent: 'blue', max_concurrent: 2,
     filename_template: 'title', clipboard_watch: false, cookies_browser: '', cookies_file: '', proxy: '', geo_bypass: true, sound: true, sub_langs: 'pt,en', last_mode: 'video',
     video: { container: 'mp4', resolution: 'best', fps: 'best', hdr: false, codec: 'auto', audio_quality: 'best' },
     audio: { format: 'mp3', quality: '320' }, extras: { thumbnail: true, metadata: true, subtitles: false, sponsorblock: false },
   };
   const folders = () => ({ base: cfg.download_dir, video: cfg.download_dir + '\\Vídeos', audio: cfg.download_dir + '\\Áudios' });
-  const emit = (event, data) => window.MaxDL.onEvent({ event, data });
+  const emit = (event, data) => window.TesseractDL.onEvent({ event, data });
   return {
     get_state: async () => ({ config: cfg, version: '1.0.0', ytdlp_version: 'demo', ffmpeg: { found: true, version: 'demo' }, folders: folders(), jobs: [] }),
     update_settings: async (p) => { Object.assign(cfg, p); return { config: cfg, folders: folders() }; },
